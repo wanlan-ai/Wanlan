@@ -1,0 +1,14 @@
+# 构建产物
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+.vs/
+
+# 运行时数据
+.wanlan/
+.harness/
+
+# 本地配置
+appsettings.Development.json
+*.local.json

@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="src/Wanlan.Desktop/Wanlan.Desktop.csproj" />
+  <Folder Name="/src/">
+    <Project Path="src/Wanlan.Core/Wanlan.Core.csproj" />
+    <Project Path="src/Wanlan.Cli/Wanlan.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Wanlan.Core.Tests/Wanlan.Core.Tests.csproj" />
+  </Folder>
+</Solution>

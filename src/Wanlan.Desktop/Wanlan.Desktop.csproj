@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Wanlan.Desktop</RootNamespace>
+    <AssemblyName>Wanlan.Desktop</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Wanlan.Core\Wanlan.Core.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Assets\extension-catalog.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

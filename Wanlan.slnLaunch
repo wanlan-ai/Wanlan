@@ -1,0 +1,11 @@
+[
+  {
+    "Name": "Wanlan",
+    "Projects": [
+      {
+        "Path": "src/Wanlan.Desktop/Wanlan.Desktop.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

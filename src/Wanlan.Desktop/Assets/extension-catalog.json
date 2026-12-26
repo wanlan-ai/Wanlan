@@ -1,0 +1,56 @@
+{
+  "skills": [
+    {
+      "slug": "code-review",
+      "name": "代码审查",
+      "description": "按严重级别审查改动，先证据后结论，只报告本次变更引入的问题。",
+      "content": "---\nname: 代码审查\ndescription: 按严重级别审查改动，先证据后结论，只报告本次变更引入的问题。\n---\n\n# 代码审查\n\n1. 先确认本次改动的范围（git diff / 指定文件），不要评审无关代码。\n2. 逐条列出问题，每条给出：文件:行号、触发条件、后果、修复建议。\n3. 按 阻断 / 重要 / 建议 三级排序，没有证据的猜测不要写。\n4. 最后给出一句总体结论与是否建议合并。\n"
+    },
+    {
+      "slug": "changelog",
+      "name": "变更日志生成",
+      "description": "把一次提交或一批改动整理成面向使用者的 CHANGELOG 条目。",
+      "content": "---\nname: 变更日志生成\ndescription: 把一次提交或一批改动整理成面向使用者的 CHANGELOG 条目。\n---\n\n# 变更日志生成\n\n1. 读取目标范围的提交或 diff。\n2. 按 新增 / 修复 / 优化 / 破坏性变更 分组，面向使用者描述价值，而不是罗列文件名。\n3. 输出 Markdown 列表，保留必要的 issue 编号。\n"
+    },
+    {
+      "slug": "sql-explain",
+      "name": "SQL 审核",
+      "description": "检查 SQL 的索引命中、隐式转换与 N+1 风险，并给出改写建议。",
+      "content": "---\nname: SQL 审核\ndescription: 检查 SQL 的索引命中、隐式转换与 N+1 风险，并给出改写建议。\n---\n\n# SQL 审核\n\n1. 判断查询是否能用上现有索引，指出函数包裹列、前导通配符等问题。\n2. 检查隐式类型转换、SELECT *、缺少 LIMIT 的风险。\n3. 给出改写后的 SQL 与建议新增的索引，并说明代价。\n"
+    }
+  ],
+  "plugins": [
+    {
+      "slug": "deep-research",
+      "name": "深度调研",
+      "description": "要求给出处、区分事实与推断，输出结构化调研结论。",
+      "version": "1.0.0",
+      "author": "Wanlan",
+      "instructions": "处理调研类任务时：先列 3-5 个关键问题，再逐条用工具取证（http_get / search_text）；每个结论标注来源；事实与推断分开写；最后给出一页结论摘要。",
+      "mcpServers": []
+    },
+    {
+      "slug": "dotnet-maintainer",
+      "name": ".NET 维护者",
+      "description": "针对 .NET 仓库的改动规范：先构建再改、保留公共 API 兼容。",
+      "version": "1.0.0",
+      "author": "Wanlan",
+      "instructions": "在这个 .NET 工作区里：改动前先 dotnet build 确认基线；优先最小改动；不要引入新的公共 API，除非明确要求；改完必须重新构建并汇报结果。",
+      "mcpServers": []
+    }
+  ],
+  "mcp": [
+    {
+      "name": "filesystem",
+      "description": "官方文件系统 MCP 服务器（需要本机安装 Node.js / npx）。",
+      "command": "npx",
+      "arguments": ["-y", "@modelcontextprotocol/server-filesystem", "."]
+    },
+    {
+      "name": "git",
+      "description": "通过 MCP 暴露 git 仓库只读查询能力（需要 uv / uvx）。",
+      "command": "uvx",
+      "arguments": ["mcp-server-git", "--repository", "."]
+    }
+  ]
+}

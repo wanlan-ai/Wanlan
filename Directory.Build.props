@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Company>Wanlan</Company>
+    <Product>Wanlan</Product>
+    <!-- Harness / Agent Framework 的评估版 API 需要显式接受 -->
+    <NoWarn>$(NoWarn);MAAI001;MEAI001;OPENAI001;AAI001</NoWarn>
+  </PropertyGroup>
+</Project>
